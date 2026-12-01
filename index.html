@@ -50,9 +50,26 @@ a.link .lbl::after{content:"↗";color:var(--accent)}
 .area .tag{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.06em}
 .area h3{margin:0;font-size:17px;line-height:1.35}
 .area .lead{margin:0}
-ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
 ul.pts li::marker{color:var(--accent)}
 .area .upd{margin-top:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.area figure,.day figure{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.area figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+figcaption{font-size:12.5px;color:var(--muted)}
+figure a{display:block;border-radius:8px}
+figure a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 발전 흐름: 날짜 레일 + 하루 카드 */
+.timeline{list-style:none;margin:0;padding:0;position:relative;display:flex;flex-direction:column;gap:18px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.day{position:relative;padding-left:30px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.day::before{content:"";position:absolute;left:1px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-sizing:border-box}
+.day.now::before{background:var(--accent)}
+.day .when{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.day h3{margin:0;font-size:16.5px;line-height:1.4;text-wrap:balance}
+.day .stage{font-size:12px;color:var(--muted)}
+.day ul.pts{font-size:14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;max-width:820px}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;background:var(--surface)}
 .join{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .joinitem{background:var(--accent-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .joinitem .how{font-size:13px;color:var(--muted)}
@@ -110,6 +127,11 @@ footer{font-size:12.5px;color:var(--muted)}
   </section>
 
   <section>
+    <h2>발전 흐름 <small>날짜순 · 사진을 누르면 크게 보입니다</small></h2>
+    <ol class="timeline" id="timeline"><li class="empty">불러오는 중입니다.</li></ol>
+  </section>
+
+  <section>
     <h2>팀원이 같이 할 수 있는 것 <small>로봇 없이도 가능</small></h2>
     <div class="join" id="join"><div class="empty">불러오는 중입니다.</div></div>
   </section>
@@ -144,6 +166,13 @@ footer{font-size:12.5px;color:var(--muted)}
   function safeUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)?u:null;}
   function byOrder(a){return arr(a).slice().sort(function(x,y){return (Number(x.order)||0)-(Number(y.order)||0);});}
   function fill(box,items,emptyText,make){box.replaceChildren();if(!items.length){box.append(el("div","empty",emptyText));return;}items.forEach(function(v){box.append(make(v));});}
+  function safeImg(u){u=String(u||"");return /^img\/[A-Za-z0-9_\-.]+$/.test(u)?u:null;}
+  function fig(im){
+    var src=safeImg(im&&im.src); if(!src) return null;
+    var f=el("figure"),a=el("a");a.href=src;a.target="_blank";a.rel="noopener";
+    var i=el("img");i.src=src;i.alt=im.alt||im.caption||"";i.loading="lazy";i.decoding="async";a.append(i);f.append(a);
+    if(im.caption)f.append(el("figcaption",null,im.caption));return f;
+  }
   function pts(list){var ul=el("ul","pts");arr(list).forEach(function(p){ul.append(el("li",null,p));});return ul;}
 
   var logFilter="all",logShown=20,lastLog=[];
@@ -160,10 +189,23 @@ footer{font-size:12.5px;color:var(--muted)}
     fill($("areas"),byOrder(d.areas),"아직 내용이 없습니다.",function(v){
       var c=el("article","area");
       c.append(el("div","tag",v.tag||AREA[v.id]||""),el("h3",null,v.title||""));
+      var f=fig(v.image); if(f)c.append(f);
       if(v.lead)c.append(el("p","lead",v.lead));
       if(arr(v.points).length)c.append(pts(v.points));
       if(v.updated)c.append(el("div","upd","갱신 "+v.updated));
       return c;});
+    var tl=arr(d.timeline).slice().sort(function(a,b){return String(a.date||"").localeCompare(String(b.date||""));});
+    var tlBox=$("timeline");tlBox.replaceChildren();
+    if(!tl.length)tlBox.append(el("li","empty","아직 정리된 흐름이 없습니다."));
+    tl.forEach(function(v,i){
+      var li=el("li","day"+(i===tl.length-1?" now":""));
+      li.append(el("div","when",(v.label||v.date||"")+(i===tl.length-1?" · 지금":"")));
+      li.append(el("h3",null,v.title||""));
+      if(v.stage)li.append(el("div","stage",v.stage));
+      if(arr(v.points).length)li.append(pts(v.points));
+      var imgs=arr(v.images).map(fig).filter(Boolean);
+      if(imgs.length){var s=el("div","shots");imgs.forEach(function(f){s.append(f);});li.append(s);}
+      tlBox.append(li);});
     fill($("join"),byOrder(d.join),"지금은 따로 부탁할 일이 없습니다.",function(v){
       var c=el("div","joinitem");c.append(el("b",null,v.title||""));
       if(v.text)c.append(el("span",null,v.text));if(v.how)c.append(el("span","how",v.how));return c;});
