@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LanderPi 팀 진행판</title>
+<meta name="description" content="LanderPi 로봇·시뮬레이터·수업 적용 진행 상황을 팀원들이 함께 보는 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 요약 → 바로가기 → 세 갈래(로봇/시뮬레이터/수업 적용) → 팀원 참여 → 할 일 보드 → 수업 진도 → 작업 기록 */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#14212b; --muted:#5b6b76; --line:#d9e0e4;
+  --accent:#0d6e74; --accent-soft:#dcefef;
+  --done:#2f7d4a; --done-bg:#e2f1e6; --doing:#b46a00; --doing-bg:#fbeed6; --wait:#5b6b76; --wait-bg:#e8ecef; --block:#b3322b; --block-bg:#f8e1df;
+  --code-bg:#eef2f4;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1519; --surface:#172026; --ink:#e3eaee; --muted:#93a3ad; --line:#2a363e;
+  --accent:#5cc3c7; --accent-soft:#16363a;
+  --done:#7fd19a; --done-bg:#183424; --doing:#f0b45a; --doing-bg:#3a2a10; --wait:#a5b3bb; --wait-bg:#243038; --block:#f08a82; --block-bg:#3d1c1a;
+  --code-bg:#111a1f; color-scheme:dark }}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:34px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(26px,4.2vw,36px);line-height:1.2;margin:0;text-wrap:balance;font-weight:700}
+.lede{color:var(--muted);max-width:68ch;margin:0}
+.stamp{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.stamp b{color:var(--ink);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--wait)}
+.dot.on{background:var(--done)}
+h2{font-size:19px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-wrap:balance}
+h2 small{font-weight:400;font-size:13px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.link{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;min-width:0}
+a.link:hover,a.link:focus-visible{border-color:var(--accent);outline:none}
+.link .lbl{font-weight:700;display:flex;justify-content:space-between;gap:8px}
+a.link .lbl::after{content:"↗";color:var(--accent)}
+.link .url{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);overflow-wrap:anywhere}
+.link .note{font-size:13px;color:var(--muted)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.area{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.area .tag{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.06em}
+.area h3{margin:0;font-size:17px;line-height:1.35}
+.area .lead{margin:0}
+ul.pts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+ul.pts li::marker{color:var(--accent)}
+.area .upd{margin-top:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.join{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.joinitem{background:var(--accent-soft);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.joinitem .how{font-size:13px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.board{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.colhead{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700;padding:0 2px}
+.colhead .n{font-family:var(--f-mono);font-weight:400;color:var(--muted)}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.task .t{font-weight:500;line-height:1.45}
+.task .nt{font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;font-weight:500;letter-spacing:.02em;justify-self:start;align-self:flex-start;white-space:nowrap}
+.s-done{color:var(--done);background:var(--done-bg)} .s-doing{color:var(--doing);background:var(--doing-bg)}
+.s-wait{color:var(--wait);background:var(--wait-bg)} .s-blocked{color:var(--block);background:var(--block-bg)}
+.a-chip{color:var(--accent);background:var(--accent-soft)}
+.empty{font-size:13px;color:var(--muted);padding:6px 2px}
+.lessons{display:flex;flex-direction:column;gap:14px}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.lesson .when{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.lesson h3{margin:0;font-size:16.5px}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:12.5px;line-height:1.55;color:var(--ink)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.log{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.logrow{display:grid;grid-template-columns:136px 92px minmax(0,1fr);gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px;align-items:start}
+.logrow .d{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.logrow{grid-template-columns:1fr;gap:2px}}
+.more{margin-top:10px}
+.more button{font:inherit;font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.notice{font-size:13.5px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:10px 14px}
+footer{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Hiwonder LanderPi · ROS 2 · 블록 운반 과제</div>
+    <h1>LanderPi 팀 진행판</h1>
+    <p class="lede">로봇은 주로 한 사람이 붙어서 조작하고 고치다 보니, 팀원들이 지금 무엇을 하고 있는지 보기 어려웠습니다. 로봇·시뮬레이터·수업 적용 상황과 작업 기록을 여기에 모아 두고, 작업이 진행될 때마다 갱신합니다. 열어 둔 채로 있어도 1분마다 새 내용을 확인합니다.</p>
+    <div class="stamp"><span class="live"><span class="dot" id="dot"></span><span id="liveTxt">불러오는 중…</span></span><span>마지막 갱신 <b id="updated">—</b></span></div>
+    <div class="notice" id="notice" hidden></div>
+  </header>
+
+  <section>
+    <h2>바로가기 <small>시뮬레이터·패널·채널</small></h2>
+    <div class="links" id="links"><div class="empty">링크를 불러오는 중입니다.</div></div>
+  </section>
+
+  <section>
+    <h2>지금 하고 있는 일 <small>로봇 · 시뮬레이터 · 수업 적용</small></h2>
+    <div class="areas" id="areas"><div class="empty">불러오는 중입니다.</div></div>
+  </section>
+
+  <section>
+    <h2>팀원이 같이 할 수 있는 것 <small>로봇 없이도 가능</small></h2>
+    <div class="join" id="join"><div class="empty">불러오는 중입니다.</div></div>
+  </section>
+
+  <section>
+    <h2>할 일 · 막힌 것</h2>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section>
+    <h2>수업 진도 <small>#soo-260720 정리</small></h2>
+    <div class="lessons" id="lessons"><div class="empty">불러오는 중입니다.</div></div>
+  </section>
+
+  <section>
+    <h2>작업 기록 <small>최신순</small></h2>
+    <div class="filters" id="filters" role="group" aria-label="기록 분야 고르기"></div>
+    <div class="log" id="log"><div class="empty">불러오는 중입니다.</div></div>
+    <div class="more" id="more" hidden><button type="button" id="moreBtn">이전 기록 더 보기</button></div>
+  </section>
+
+  <footer>질문이나 의견은 수업 채널에 남겨 주세요. 내용은 <span id="src">data.json</span> 파일 하나를 고쳐서 갱신합니다.</footer>
+</div>
+
+<script>
+(function(){
+  var AREA={robot:"로봇",sim:"시뮬레이터",class:"수업",team:"팀"};
+  var STATUS=[["doing","진행 중"],["wait","대기"],["blocked","막힘"],["done","완료"]];
+  var $=function(id){return document.getElementById(id);};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=String(text);return e;}
+  function arr(v){return Array.isArray(v)?v:[];}
+  function safeUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)?u:null;}
+  function byOrder(a){return arr(a).slice().sort(function(x,y){return (Number(x.order)||0)-(Number(y.order)||0);});}
+  function fill(box,items,emptyText,make){box.replaceChildren();if(!items.length){box.append(el("div","empty",emptyText));return;}items.forEach(function(v){box.append(make(v));});}
+  function pts(list){var ul=el("ul","pts");arr(list).forEach(function(p){ul.append(el("li",null,p));});return ul;}
+
+  var logFilter="all",logShown=20,lastLog=[];
+
+  function render(d){
+    $("updated").textContent=d.updated||"—";
+    fill($("links"),byOrder(d.links),"등록된 링크가 없습니다.",function(v){
+      var url=safeUrl(v.url),a=el(url?"a":"div","link");
+      if(url){a.href=url;a.target="_blank";a.rel="noopener";}
+      a.append(el("span","lbl",v.label||"링크"));
+      if(v.url)a.append(el("span","url",v.url));
+      if(v.note)a.append(el("span","note",v.note));
+      return a;});
+    fill($("areas"),byOrder(d.areas),"아직 내용이 없습니다.",function(v){
+      var c=el("article","area");
+      c.append(el("div","tag",v.tag||AREA[v.id]||""),el("h3",null,v.title||""));
+      if(v.lead)c.append(el("p","lead",v.lead));
+      if(arr(v.points).length)c.append(pts(v.points));
+      if(v.updated)c.append(el("div","upd","갱신 "+v.updated));
+      return c;});
+    fill($("join"),byOrder(d.join),"지금은 따로 부탁할 일이 없습니다.",function(v){
+      var c=el("div","joinitem");c.append(el("b",null,v.title||""));
+      if(v.text)c.append(el("span",null,v.text));if(v.how)c.append(el("span","how",v.how));return c;});
+    var board=$("board");board.replaceChildren();
+    STATUS.forEach(function(s){
+      var items=byOrder(arr(d.tasks).filter(function(t){return (t.status||"wait")===s[0];}));
+      var col=el("div","col"),h=el("div","colhead");
+      h.append(el("span","chip s-"+s[0],s[1]),el("span","n",items.length+"개"));col.append(h);
+      if(!items.length)col.append(el("div","empty","없음"));
+      items.forEach(function(v){var t=el("div","task");t.append(el("div","t",v.title||""));
+        if(v.note)t.append(el("div","nt",v.note));
+        if(v.area)t.append(el("span","chip a-chip",AREA[v.area]||v.area));
+        col.append(t);});
+      board.append(col);});
+    fill($("lessons"),byOrder(d.lessons),"아직 정리된 수업 내용이 없습니다.",function(v){
+      var c=el("article","lesson");if(v.date)c.append(el("div","when",v.date));
+      c.append(el("h3",null,v.title||""));if(arr(v.points).length)c.append(pts(v.points));
+      if(v.code)c.append(el("pre",null,v.code));return c;});
+    lastLog=arr(d.log).slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
+    renderFilters();renderLog();
+  }
+  function renderFilters(){
+    var box=$("filters");box.replaceChildren();
+    [["all","전체"],["robot","로봇"],["sim","시뮬레이터"],["class","수업"],["team","팀"]].forEach(function(f){
+      var b=el("button",null,f[1]);b.type="button";b.setAttribute("aria-pressed",String(logFilter===f[0]));
+      b.addEventListener("click",function(){logFilter=f[0];logShown=20;renderFilters();renderLog();});box.append(b);});
+  }
+  function renderLog(){
+    var items=lastLog.filter(function(v){return logFilter==="all"||v.area===logFilter;});
+    fill($("log"),items.slice(0,logShown),"기록이 없습니다.",function(v){
+      var r=el("div","logrow");r.append(el("span","d",v.date||""),el("span","chip a-chip",AREA[v.area]||v.area||""),el("span",null,v.text||""));return r;});
+    $("more").hidden=items.length<=logShown;
+  }
+  $("moreBtn").addEventListener("click",function(){logShown+=30;renderLog();});
+
+  var lastText="";
+  function setLive(ok,msg){$("dot").classList.toggle("on",ok);$("liveTxt").textContent=msg;}
+  function load(){
+    fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+    .then(function(t){
+      if(t!==lastText){lastText=t;render(JSON.parse(t));}
+      setLive(true,"1분마다 자동 확인 중");$("notice").hidden=true;
+    }).catch(function(){
+      setLive(false,"불러오기 실패");var n=$("notice");n.textContent="진행 상황 파일을 불러오지 못했습니다. 잠시 뒤 저절로 다시 시도합니다.";n.hidden=false;
+    });
+  }
+  load();setInterval(function(){if(!document.hidden)load();},60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
+})();
+</script>
+</body>
+</html>
