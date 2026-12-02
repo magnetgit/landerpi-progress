@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02 10:10",
+  "updated": "2026-12-02 10:16",
   "links": [
     {
       "order": 1,
@@ -229,8 +229,8 @@
       "order": 17,
       "title": "navigation_transport.py 18초 목표 재전송 2줄 주석 처리",
       "area": "class",
-      "status": "wait",
-      "note": "~/ros2_ws/src/example/example/navigation_transport/navigation_transport.py, 검색어: if Duration.from_msg(feedback.navigation_time). 고치기 전 백업."
+      "status": "done",
+      "note": "로봇에 적용(12-02 10:15). 고치기 전 원본 백업, 2줄 앞에 # 붙임, 문법 확인 완료. 600초 취소 부분은 그대로. 실행은 아직 안 함."
     },
     {
       "order": 18,
@@ -617,6 +617,11 @@
       "date": "2026-12-02 10:05",
       "area": "robot",
       "text": "우리 로봇 점검: navigation_transport.py 18초 재전송 주석 처리는 아직 안 함, automatic_pick 속도·멈춤 픽셀은 원본(팔 고장이라 사용 안 함). 수업의 map_01 은 상자 옮기기 전 맵이라 우리는 어제 저장한 arena 맵으로 내비게이션을 켜는 것이 맞음."
+    },
+    {
+      "date": "2026-12-02 10:15",
+      "area": "class",
+      "text": "우리 로봇 navigation_transport.py 에서 18초마다 같은 목표를 다시 보내던 2줄을 주석 처리했다(원본 백업 후). 문법 확인 완료, 내비게이션 실행은 아직 안 함."
     }
   ],
   "timeline": [
