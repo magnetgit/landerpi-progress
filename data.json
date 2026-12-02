@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01 18:30",
+  "updated": "2026-12-02 10:10",
   "links": [
     {
       "order": 1,
@@ -76,9 +76,10 @@
         "navigate_to_pose로 좌표 이동 검증(±5cm, ±5°) → 패널 '원점 출발 왕복' + 도착 뒤 라이다 재확인(2cm·2° 수준)",
         "2D Pose Estimate로 시작 위치 맞추기 → 패널 '원점 다시 잡기'(제자리 회전으로 주변을 보고 자동 정렬)",
         "vllm_navigation_transport.py 한국어 프롬프트 / automatic_pick → 팔이 고쳐질 때까지 시뮬레이터에서 먼저 시험",
-        "오후: automatic_pick 부품 하나씩 — pick/place 서비스, set_box 드래그, action_finish 신호, automatic_pick_roi.yaml 멈춤 픽셀 조정 (우리 로봇은 팔 고장이라 시뮬레이터로)"
+        "오후: automatic_pick 부품 하나씩 — pick/place 서비스, set_box 드래그, action_finish 신호, automatic_pick_roi.yaml 멈춤 픽셀 조정 (우리 로봇은 팔 고장이라 시뮬레이터로)",
+        "12-02: Nav2 내비게이션 운반 — 18초 재전송 주석 처리, 좌표 수집 도구(soo_pose_now.py, 팀원이 로봇에 적용), 우리 팀은 arena 맵으로"
       ],
-      "updated": "2026-12-01 18:00",
+      "updated": "2026-12-02 10:10",
       "image": {
         "src": "img/arena_real.jpg",
         "caption": "실제 경기장(11-30 오후 배치). 왼쪽 트레이 3개가 블록을 넣을 상자"
@@ -223,6 +224,27 @@
       "area": "robot",
       "status": "wait",
       "note": "도착 후 라이다 재확인이 잡아 주지만, 이동 중 틀어진 채 다님. 움직임 기록으로 확인."
+    },
+    {
+      "order": 17,
+      "title": "navigation_transport.py 18초 목표 재전송 2줄 주석 처리",
+      "area": "class",
+      "status": "wait",
+      "note": "~/ros2_ws/src/example/example/navigation_transport/navigation_transport.py, 검색어: if Duration.from_msg(feedback.navigation_time). 고치기 전 백업."
+    },
+    {
+      "order": 18,
+      "title": "Nav2 로 좌표 수집 (soo_pose_now.py, arena 맵)",
+      "area": "class",
+      "status": "doing",
+      "note": "도구는 팀원이 로봇에 넣음. ~/.stop_ros.sh → navigation_transport.launch.py map:=arena → 2D Pose Estimate → 자리마다 좌표 출력."
+    },
+    {
+      "order": 19,
+      "title": "명령어 이동 pick&place (말로 시키기)",
+      "area": "class",
+      "status": "wait",
+      "note": "팔 고장이라 실제 집기는 못 함 → 이동까지 로봇, 집기·놓기는 시뮬레이터 수업 기능으로 확인."
     }
   ],
   "lessons": [
@@ -309,6 +331,20 @@
         "[주의] 배터리: 8.1V 에서 약 1시간 30분이면 7.0V 경보. 7.4V 아래면 멈추고 충전, 시험은 완전 충전 후"
       ],
       "code": ""
+    },
+    {
+      "order": 7,
+      "date": "2026-12-02 오전",
+      "title": "Nav2 내비게이션 운반 + 좌표 수집 도구",
+      "points": [
+        "순서: SLAM → Nav2 → pick&place → 명령어 이동 pick&place → 말·시각 확인 pick&place",
+        "navigation_transport.py: 이동 중 18초가 지나면 같은 목표를 다시 보내는 2줄을 주석 처리 (검색어: if Duration.from_msg(feedback.navigation_time))",
+        "~/.stop_ros.sh 로 정리한 뒤 navigation_transport.launch.py map:=<맵 이름> 으로 내비게이션 실행. 지도가 안 뜨면 <맵>.yaml 의 image: 이름 확인, ros2 param get /map_server yaml_filename",
+        "좌표 수집: ~/team_project/soo_pose_now.py 가 /amcl_pose 를 받아 position_dict 줄과 /nav_goal 명령을 출력 → tee 로 coords.txt 에 쌓기",
+        "키보드 조종: teleop_twist_keyboard 를 /controller/cmd_vel 로 연결 (터미널 3)",
+        "우리 팀: map_01 은 상자 옮기기 전 맵 → arena 맵 사용. 팔 고장이라 pick&place 는 시뮬레이터로"
+      ],
+      "code": "mkdir -p ~/team_project\npython3 -u ~/team_project/soo_pose_now.py | tee -a ~/team_project/coords.txt\nros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/controller/cmd_vel\nros2 launch ~/ros2_ws/src/example/example/navigation_transport/navigation_transport.launch.py map:=map_01"
     }
   ],
   "log": [
@@ -566,6 +602,21 @@
       "date": "2026-12-01 18:25",
       "area": "sim",
       "text": "오늘 실제 주행 기록(7개, 일정한 명령 구간 205개)으로 시뮬레이터 실측 미끄러짐을 갱신: 앞 0~18%, 옆 0~31%, 제자리 회전 14~50% 덜 돎(느린 회전은 거의 안 돎), 자이로 약 1.4%. 새 집을 자리로 시뮬 왕복 모두 6cm 안, 충돌 0."
+    },
+    {
+      "date": "2026-12-02 09:30",
+      "area": "class",
+      "text": "오늘 수업 순서: SLAM → Nav2 → pick&place → 명령어 이동 pick&place → 말·시각 확인 pick&place. 먼저 navigation_transport.py 에서 18초마다 목표를 다시 보내는 2줄을 주석 처리하고, 지도를 띄워 Nav2 로 이동."
+    },
+    {
+      "date": "2026-12-02 09:56",
+      "area": "robot",
+      "text": "팀원이 우리 로봇에 좌표 수집 도구(~/team_project/soo_pose_now.py)를 넣었다. Nav2 의 위치(/amcl_pose)를 받아 position_dict 한 줄과 /nav_goal 명령을 바로 출력하고 coords.txt 에 쌓는다. 슬랙 코드와 같은 것 확인."
+    },
+    {
+      "date": "2026-12-02 10:05",
+      "area": "robot",
+      "text": "우리 로봇 점검: navigation_transport.py 18초 재전송 주석 처리는 아직 안 함, automatic_pick 속도·멈춤 픽셀은 원본(팔 고장이라 사용 안 함). 수업의 map_01 은 상자 옮기기 전 맵이라 우리는 어제 저장한 arena 맵으로 내비게이션을 켜는 것이 맞음."
     }
   ],
   "timeline": [
@@ -686,6 +737,17 @@
           "caption": "마지막에 저장한 빨강·초록·파랑 집을 자리 (실제 SLAM 맵 위, 정북이 위)"
         }
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "label": "12-02 (수)",
+      "stage": "5단계 · 내비게이션 운반",
+      "title": "Nav2 로 블록 자리 이동 준비",
+      "points": [
+        "수업: SLAM → Nav2 → pick&place 순서, navigation_transport.py 18초 재전송 주석 처리",
+        "팀원이 좌표 수집 도구(soo_pose_now.py)를 로봇에 적용"
+      ],
+      "images": []
     }
   ]
 }
