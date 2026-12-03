@@ -77,7 +77,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 <body>
 
 <nav class="scroll" aria-label="목차">
-  <a href="#big">전체 그림</a><a href="#class">수업 내용</a><a href="#panel">패널 기능</a><a href="#files">파일 지도</a><a href="#build">왜 우리와 무관?</a><a href="#pick">집기 알고리즘</a><a href="#direction">수업 방식과 차이·방향</a><a href="#disk">저장공간 정리</a><a href="#quiz">이해 확인 테스트</a>
+  <a href="#big">전체 그림</a><a href="#class">수업 내용</a><a href="#panel">패널 기능</a><a href="#files">파일 지도</a><a href="#build">왜 우리와 무관?</a><a href="#pick">집기 알고리즘</a><a href="#direction">수업 방식과 차이·방향</a><a href="#boundary">테두리 잡는 방법</a><a href="#disk">저장공간 정리</a><a href="#quiz">이해 확인 테스트</a>
 </nav>
 
 <section class="band" id="big"><div class="wrap">
@@ -330,6 +330,20 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
       <p class="small">0. 새 버튼을 로봇에 올리고 빨강 블록 → 파랑 상자를 버튼으로 확인<br>1. 내려다보지 않고 비스듬히 본 채로: 블록 옆면 윤곽으로 정면을 맞추고, 거리를 재며 조금씩 다가가 집기<br>2. 집은 블록을 상자 정중앙에 놓기<br>3. 음성으로 명령해도 같은 순서를 이해하고 수행하기</p></div>
     <div class="card"><h3>수업 방식 그대로 해 보려면</h3>
       <p class="small">손목을 기계적으로 고정 → 그 손목 값으로 자세 계산 → 수업의 집기·놓기 동작을 복사해 손목 칸을 고정값으로 바꾼 우리용 동작 만들기(원본은 실행 금지) → 멈출 픽셀 다시 재기 → 블록을 정면으로 놓고 집기만 시험 → 지도·좌표 준비 → 이동+집기+놓기 → 음성.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="boundary" style="padding-top:0"><div class="wrap">
+  <h2>질문: 아무 데나 놓고, 그때그때 둘러봐서 테두리와 가상 벽을 만들면 안 되나?</h2>
+  <p>팀에서 나온 질문입니다. 결론: <b>지금은 현재 방식(원점에 놓고 시작)이 더 믿을 만합니다.</b> 다만 "밖으로 못 나가게 막는 용도"로만 쓰면 질문 받은 방식도 가능성이 있습니다.</p>
+  <table class="stack"><thead><tr><th>항목</th><th>현재 방식</th><th>질문 받은 방식</th></tr></thead><tbody><tr><td data-l="항목">시작</td><td data-l="현재 방식">로봇을 원점에 북쪽을 보게 놓음</td><td data-l="질문 받은 방식">아무 데나 놓음</td></tr><tr><td data-l="항목">테두리·가상 벽</td><td data-l="현재 방식">저장해 둔 기준(울타리 모양, 뚫린 곳 벽)을 원점 기준으로 맵에 얹음</td><td data-l="질문 받은 방식">그 자리에서 둘러보고 울타리를 찾아 그때그때 만듦</td></tr><tr><td data-l="항목">실제 결과</td><td data-l="현재 방식">여러 번 성공 (정북 ±1° 안)</td><td data-l="질문 받은 방식">같은 원리인 "아무 곳에서 위치 찾기"가 시뮬에서 4번 모두 실패하거나 틀린 답</td></tr><tr><td data-l="항목">틀릴 때</td><td data-l="현재 방식">사람이 원점에 잘못 놓으면 틀림 (눈에 보임)</td><td data-l="질문 받은 방식">조용히 틀린 자리를 "찾았다"고 할 수 있음</td></tr><tr><td data-l="항목">편의성</td><td data-l="현재 방식">매번 원점에 놓아야 함</td><td data-l="질문 받은 방식">편함</td></tr></tbody></table>
+  <div class="grid3">
+    <div class="card"><h3>지금 덜 믿을 만한 이유</h3>
+      <p class="small">1. 울타리가 라이다에 잘 안 잡힘 — 12-03에 영역 한가운데에서도 울타리 겹침 36%, 원점에서 23%로 거절. 현재 방식은 "못 맞추면 놓은 자리를 믿는다"는 안전장치로 버팀.<br>2. 상자가 울타리를 가려 한 자리에서는 일부만 보임.<br>3. 뚫린 쪽으로 방의 벽·가구가 보여 어디까지가 경기장인지 헷갈림.<br>4. 경기장이 직사각형이라 180° 뒤집힌 답이 나올 수 있음.</p></div>
+    <div class="card"><h3>통하는 경우</h3>
+      <p class="small">원점·방향까지 알아내려면 뒤집힘이 문제지만, <b>"밖으로 못 나가게 막기"만이 목적이면 뒤집혀도 같은 자리</b>입니다. 경기장 크기(3.1 × 2.7m)를 아니까, 보이는 울타리 조각에 그 크기의 사각형을 맞추고 네 변 전체를 가상 벽으로 두면 뚫린 곳도 막힙니다. 블록 찾기·집기·놓기는 좌표 없이 카메라로 하므로 이 용도면 충분합니다.</p></div>
+    <div class="card"><h3>정한 방향</h3>
+      <p class="small">1. 기본은 현재 방식 유지 (좌표가 필요한 일은 원점 절차 필요).<br>2. 질문 받은 방식은 "테두리만 잡기"로 따로 — 조금 돌아다녀 울타리를 더 본 뒤 맞추고, 겹침이 모자라면 "못 찾음"으로 멈춤.<br>3. 시뮬에서 여러 자리로 먼저 시험.<br>4. 더 확실한 대안: 울타리 모서리·바닥에 표식(ArUco)을 붙이면 로봇 카메라가 표식 하나만 봐도 어디서든 위치·방향을 앎.</p></div>
   </div>
 </div></section>
 
