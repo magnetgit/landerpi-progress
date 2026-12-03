@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03 11:25",
+  "updated": "2026-12-03 11:55",
   "links": [
     {
       "order": 1,
@@ -79,9 +79,10 @@
         "vllm_navigation_transport.py 한국어 프롬프트 / automatic_pick → 팔이 고쳐질 때까지 시뮬레이터에서 먼저 시험",
         "오후: automatic_pick 부품 하나씩 — pick/place 서비스, set_box 드래그, action_finish 신호, automatic_pick_roi.yaml 멈춤 픽셀 조정 (우리 로봇은 팔 고장이라 시뮬레이터로)",
         "12-02: Nav2 내비게이션 운반 — 18초 재전송 주석 처리, 좌표 수집 도구(soo_pose_now.py, 팀원이 로봇에 적용), 우리 팀은 arena 맵으로",
-        "12-03: automatic_pick 속도·기준점, 빨강 범위, VLM(gpt-4.1) 수정 반영(실행은 안 함)"
+        "12-03: automatic_pick 속도·기준점, 빨강 범위, VLM(gpt-4.1) 수정 반영(실행은 안 함)",
+        "12-03: 수업 운반 launch 가 읽는 설치 폴더 지도를 우리 arena·map_01 로 맞춤"
       ],
-      "updated": "2026-12-03 11:25",
+      "updated": "2026-12-03 11:55",
       "image": {
         "src": "img/arena_real.jpg",
         "caption": "실제 경기장(11-30 오후 배치). 왼쪽 트레이 3개가 블록을 넣을 상자"
@@ -358,7 +359,8 @@
         "~/.stop_ros.sh 로 정리한 뒤 navigation_transport.launch.py map:=<맵 이름> 으로 내비게이션 실행. 지도가 안 뜨면 <맵>.yaml 의 image: 이름 확인, ros2 param get /map_server yaml_filename",
         "좌표 수집: ~/team_project/soo_pose_now.py 가 /amcl_pose 를 받아 position_dict 줄과 /nav_goal 명령을 출력 → tee 로 coords.txt 에 쌓기",
         "키보드 조종: teleop_twist_keyboard 를 /controller/cmd_vel 로 연결 (터미널 3)",
-        "우리 팀: map_01 은 상자 옮기기 전 맵 → arena 맵 사용. 팔 고장이라 pick&place 는 시뮬레이터로"
+        "우리 팀: map_01 은 상자 옮기기 전 맵 → arena 맵 사용. 팔 고장이라 pick&place 는 시뮬레이터로",
+        "수업 운반 launch 는 지도를 설치 폴더에서 읽음 → src 와 install 의 지도 지문(md5sum)이 다르면 colcon build --packages-select slam (우리는 디스크 여유가 적어 지도 파일만 복사)"
       ],
       "code": "mkdir -p ~/team_project\npython3 -u ~/team_project/soo_pose_now.py | tee -a ~/team_project/coords.txt\nros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/controller/cmd_vel\nros2 launch ~/ros2_ws/src/example/example/navigation_transport/navigation_transport.launch.py map:=map_01"
     },
@@ -705,6 +707,11 @@
       "date": "2026-12-03 11:20",
       "area": "class",
       "text": "수업 수정 반영(파일마다 백업): 빨강 색 범위(노란 테두리 오인식), automatic_pick 다가가는 속도 0.0015→0.0008·정지 허용 10→15, 집기 기준점 (291,97)→(320,240), VLM 박스 좌표 0~1/픽셀 둘 다 처리·TTS 에 String 보내기, VLM 을 OpenAI gpt-4.1 로. 실행은 안 함(손목 고장)."
+    },
+    {
+      "date": "2026-12-03 11:50",
+      "area": "class",
+      "text": "수업 2차 반영: 수업 운반 launch(vllm_navigation_transport)는 지도를 설치 폴더(install/slam/share/slam/maps)에서 읽음 → 우리 로봇은 map_01 이 옛 지도였고 arena 는 아예 없었음. 디스크가 93% 라 전체 빌드 대신 map_01·arena 지도 4개 파일만 설치 폴더로 복사(백업 후), 지문(md5) 같음 확인. 음성 모델 whisper-1 은 2027-02-26 종료 예정 메모 추가."
     }
   ],
   "timeline": [
