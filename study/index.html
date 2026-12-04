@@ -79,7 +79,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 <body>
 
 <nav class="scroll" aria-label="목차">
-  <a href="#big">전체 그림</a><a href="#class">수업 내용</a><a href="#panel">패널 기능</a><a href="#files">파일 지도</a><a href="#build">왜 우리와 무관?</a><a href="#pick">집기 알고리즘</a><a href="#direction">수업 방식과 차이·방향</a><a href="#boundary">테두리 잡는 방법</a><a href="#selffix">스스로 고친 과정</a><a href="#camslip">카메라 미끄럼 보정</a><a href="#am1204">12-04 오전 분석</a><a href="#pm1204">12-04 오후 성공</a><a href="#disk">저장공간 정리</a><a href="#quiz">이해 확인 테스트</a>
+  <a href="#big">전체 그림</a><a href="#class">수업 내용</a><a href="#panel">패널 기능</a><a href="#files">파일 지도</a><a href="#build">왜 우리와 무관?</a><a href="#pick">집기 알고리즘</a><a href="#direction">수업 방식과 차이·방향</a><a href="#boundary">테두리 잡는 방법</a><a href="#selffix">스스로 고친 과정</a><a href="#camslip">카메라 미끄럼 보정</a><a href="#am1204">12-04 오전 분석</a><a href="#pm1204">12-04 오후 성공</a><a href="#yolo1204">12-04 YOLO·Qwen</a><a href="#disk">저장공간 정리</a><a href="#quiz">이해 확인 테스트</a>
 </nav>
 
 <section class="band" id="big"><div class="wrap">
@@ -502,6 +502,47 @@ figcaption{font-size:13px;color:var(--mute);margin-top:6px}
   <tr><td data-l="구간">놓기 직전 (12:25)</td><td data-l="알린 것">"블록이 상자 안쪽 위, 벽과 여유 있음"</td><td data-l="영상">블록은 상자 안이지만 가까운 벽 바로 안쪽. 앞바퀴가 상자 모서리 옆까지 감. 든 블록에 가려 가까운 벽 쪽은 로봇이 못 본 상태였음</td><td data-l="다음에 반영">블록을 들기 전에 상자 위치·크기를 재서 기억. 놓는 지점은 가까운 벽에서 5cm 이상 안쪽</td></tr>
   </tbody></table>
   <p class="small">이날부터 로봇 카메라·지도·라이다를 PC에 저장하는 녹화 프로그램을 씁니다(로봇 저장공간을 쓰지 않음). 공개 페이지에는 사람이 찍히지 않은 장면만 올립니다.</p>
+</div></section>
+
+<section class="band" id="yolo1204" style="padding-top:0"><div class="wrap">
+  <h2>12-04 저녁: 색 판별 → YOLO, 클라우드 → 로컬 Qwen (과제 준비)</h2>
+  <p>수업 과제 세 가지(① 노란색 추가 ② LLM을 클라우드에서 로컬 Qwen으로 ③ 인식을 색 판별에서 YOLO로)를 준비했습니다. <b>YOLO 모델을 직접 학습시켜 로봇 안에서 돌아가는 것까지 확인했고</b>, 말 한마디로 "찾기 → 집기 → 넣기"가 끝까지 이어지는 시험은 다음 주에 합니다.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;margin:14px 0"><figure style="margin:0;flex:1 1 260px;max-width:420px"><img src="../img/yolo1_1204.jpg" alt="① 같은 색 상자 안의 같은 색 블록도 따로 잡음 (3차 모델)" style="width:100%;border-radius:10px"><figcaption class="small">① 같은 색 상자 안의 같은 색 블록도 따로 잡음 (3차 모델)</figcaption></figure><figure style="margin:0;flex:1 1 260px;max-width:420px"><img src="../img/yolo2_1204.jpg" alt="② 상자와 블록 색이 엇갈린 배치" style="width:100%;border-radius:10px"><figcaption class="small">② 상자와 블록 색이 엇갈린 배치</figcaption></figure><figure style="margin:0;flex:1 1 260px;max-width:420px"><img src="../img/yolo3_1204.jpg" alt="③ 로봇 자리와 배치를 바꾼 뒤" style="width:100%;border-radius:10px"><figcaption class="small">③ 로봇 자리와 배치를 바꾼 뒤</figcaption></figure></div>
+  <figure style="margin:0 0 14px"><img src="../img/yolo4_1204.jpg" alt="바퀴는 그대로 두고 팔만 돌려 모은 학습 사진" style="width:100%;max-width:900px;border-radius:10px"><figcaption class="small">④ 학습 사진 모으기: 바퀴는 그대로 두고 팔 밑동(1번)과 시선 높이(3번)만 돌림</figcaption></figure>
+  <h3>진행 순서</h3>
+  <table class="stack"><thead><tr><th>단계</th><th>한 것</th><th>결과</th></tr></thead><tbody>
+  <tr><td data-l="단계">1. 사진 모으기</td><td data-l="한 것">충전선을 꽂은 채 바퀴는 움직이지 않고 팔만 좌우 9방향 × 시선 3단계로 돌림. 돌리기 전 그 방향 라이다 거리 확인(28cm 안에 뭔가 있으면 건너뜀). 배치를 바꿔 가며 9번</td><td data-l="결과">사진 약 1,860장 (PC에 저장, 로봇 저장공간은 안 씀)</td></tr>
+  <tr><td data-l="단계">2. 사람 가리기</td><td data-l="한 것">사람을 자동으로 찾아 모자이크. 가리기 전 원본은 공개하지 않는 폴더에 따로 보관</td><td data-l="결과">사람이 잡힌 사진은 모두 모자이크</td></tr>
+  <tr><td data-l="단계">3. 자동 라벨</td><td data-l="한 것">거의 같은 장면·흐린 사진을 빼고, 글자로 물체를 찾는 모델(YOLO-World)로 위치를 잡고 색조로 색을 정함</td><td data-l="결과">655장, 7종류(빨강·초록·파랑 블록, 빨강·초록·파랑·노랑 상자)</td></tr>
+  <tr><td data-l="단계">4. 학습</td><td data-l="한 것">PC 그래픽카드(RTX 3060)로 80회씩 세 번(사진을 늘려 가며)</td><td data-l="결과">한 번에 약 10분</td></tr>
+  <tr><td data-l="단계">5. 실시간 확인</td><td data-l="한 것">로봇 카메라 화면을 PC에서 받아 인식 결과를 그려 보여 주는 화면. 패널 카메라 칸에서도 켜고 끌 수 있음</td><td data-l="결과">PC에서 한 장에 약 0.01초</td></tr>
+  <tr><td data-l="단계">6. 로봇에 넣기</td><td data-l="한 것">모델을 로봇에 복사해 로봇 안에서 실제 카메라 화면으로 실행</td><td data-l="결과">한 장에 약 1초 (새로 설치한 것 없음)</td></tr>
+  </tbody></table>
+  <h3>학습을 거듭하며 나아진 정도</h3>
+  <table class="stack"><thead><tr><th>종류</th><th>1차 (479장)</th><th>2차 (574장)</th><th>3차 (655장)</th></tr></thead><tbody>
+  <tr><td data-l="종류">초록 블록</td><td data-l="1차">0.72 / 0.78</td><td data-l="2차">0.85 / 0.84</td><td data-l="3차">0.92 / 0.91</td></tr>
+  <tr><td data-l="종류">파란 블록</td><td data-l="1차">1.00 / 0.79</td><td data-l="2차">1.00 / 0.86</td><td data-l="3차">1.00 / 0.89</td></tr>
+  <tr><td data-l="종류">빨간 블록</td><td data-l="1차">0.94 / 0.99</td><td data-l="2차">0.96 / 0.98</td><td data-l="3차">0.96 / 1.00</td></tr>
+  <tr><td data-l="종류">초록 상자</td><td data-l="1차">0.92 / 1.00</td><td data-l="2차">0.98 / 0.86</td><td data-l="3차">1.00 / 0.89</td></tr>
+  <tr><td data-l="종류">파란 상자</td><td data-l="1차">1.00 / 0.78</td><td data-l="2차">1.00 / 0.87</td><td data-l="3차">1.00 / 0.94</td></tr>
+  <tr><td data-l="종류">빨간 상자</td><td data-l="1차">0.95 / 0.99</td><td data-l="2차">0.96 / 1.00</td><td data-l="3차">0.97 / 1.00</td></tr>
+  <tr><td data-l="종류">노란 상자</td><td data-l="1차">0.99 / 0.97</td><td data-l="2차">1.00 / 0.98</td><td data-l="3차">1.00 / 0.98</td></tr>
+  </tbody></table>
+  <p class="small">앞 숫자 = 잡은 것 중 맞은 비율, 뒤 숫자 = 있는 것 중 놓치지 않은 비율. <b>정답 라벨도 자동으로 붙인 것이고 검증 사진이 학습 사진과 같은 자리에서 찍힌 것이라, 실제보다 좋게 나온 참고 수치입니다.</b> 1차 모델은 실시간 화면에서 초록 상자를 못 잡았고, 초록 상자 배치를 더 찍은 2차부터 잡았습니다.</p>
+  <h3>과제별로 어디까지 됐나</h3>
+  <table class="stack"><thead><tr><th>과제</th><th>한 것</th><th>남은 것</th></tr></thead><tbody>
+  <tr><td data-l="과제">① 노란색 추가</td><td data-l="한 것">찾기·집기·넣기 코드에 노랑 추가. 로봇을 움직이지 않고 실제 화면에서 노란 상자를 57cm 앞에서 찾음</td><td data-l="남은 것">본 작업으로 노란 상자에 넣기 실행</td></tr>
+  <tr><td data-l="과제">② 로컬 Qwen</td><td data-l="한 것">PC의 Ollama(qwen3:8b)로 한국어 문장 → 동작 목록. 색을 바꿔 이어 말하기("같은 걸 빨간 상자에") 됨. 없는 색(보라색)은 받는 쪽에서 걸러 실행 안 함. 응답 약 4초(처음 한 번은 31초)</td><td data-l="남은 것">웨이크 단어·음성 인식 연결, 로봇에서 실제 실행</td></tr>
+  <tr><td data-l="과제">③ YOLO</td><td data-l="한 것">위 표대로 학습하고 로봇 안에서 실행 확인</td><td data-l="남은 것">인식 결과를 집기·넣기 코드에 연결 (지금은 "로봇 안에서 돈다"까지)</td></tr>
+  </tbody></table>
+  <h3>알게 된 것</h3>
+  <ul>
+  <li><b>색 판별만으로는 같은 색 상자 안의 같은 색 블록을 떼어 내지 못합니다.</b> YOLO는 모양으로 블록과 상자를 따로 배워서 구별합니다.</li>
+  <li><b>YOLO는 사진에서 본 것만 압니다.</b> 초록 상자를 한 번도 안 찍었을 때는 못 잡았고, 찍어서 넣으니 잡았습니다. 초록은 바닥 깔개와 비슷해 사진이 더 필요합니다.</li>
+  <li><b>로봇 안에서는 한 장에 1초</b>라 다가가며 계속 따라가기에는 느립니다. 멈춰서 둘러보고 목표를 정할 때는 YOLO, 다가갈 때는 지금의 색+깊이 방식을 쓰는 조합으로 갑니다.</li>
+  <li><b>LLM과 학습을 같은 그래픽카드에서 동시에 돌리면 학습이 거의 멈춥니다</b>(8GB 중 Qwen이 5.6GB). 따로 돌려야 합니다.</li>
+  <li><b>기록은 지시를 수행하는 동안에만</b> 남깁니다(영상으로 저장하고, 사진은 영상에서 구간마다 뽑음). 올리기 전에 사람을 가리고 한 장씩 확인합니다.</li>
+  </ul>
 </div></section>
 
 <section class="band" id="disk" style="padding-top:0"><div class="wrap">
