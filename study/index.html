@@ -577,7 +577,7 @@ qs.addEventListener('click',e=>{
   const b=e.target.closest('.opt');if(!b||b.disabled)return;
   const i=+b.closest('.q').dataset.i,k=+b.dataset.k,was=[1,2,3].map(passed);
   st[i]=st[i]||{n:0};st[i].c=k;if(k!==Q[i].a)st[i].n=(st[i].n||0)+1;save();render();
-  const l=Q[i].l;if(!was[l-1]&&passed(l)){const m=document.getElementById('lvmsg');m.textContent=l<3?`${LV[l]} 통과! ${LV[l+1]}가 열렸습니다.`:'3단계까지 모두 통과했습니다!';m.style.display='block';setTimeout(()=>{m.style.display='none'},5000);}
+  const l=Q[i].l;if(!was[l-1]&&passed(l)){const m=document.getElementById('lvmsg');m.textContent=l<3?`${LV[l]} 통과! 다음 단계(${LV[l+1]})가 열렸습니다.`:'3단계까지 모두 통과했습니다!';m.style.display='block';setTimeout(()=>{m.style.display='none'},5000);}
 });
 bar.addEventListener('click',e=>{const c=e.target.closest('[data-v]');if(!c||c.disabled)return;view=c.dataset.v;render();});
 document.getElementById('reset').addEventListener('click',()=>{if(!confirm('푼 기록과 오답노트를 모두 지울까요?'))return;st={};view='1';save();render();});
